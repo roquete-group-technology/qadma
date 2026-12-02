@@ -153,6 +153,7 @@ export function useAuthBootstrap(userId: string | null | undefined) {
     // conexão evita que um menu antigo sobreviva a uma correção no banco.
     staleTime: 30 * 1000,
     gcTime: 10 * 60 * 1000,
+    refetchInterval: false,
     refetchOnMount: "always",
     refetchOnWindowFocus: "always",
     refetchOnReconnect: "always",
