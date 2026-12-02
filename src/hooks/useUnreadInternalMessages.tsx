@@ -1,3 +1,4 @@
+import { demoManualMode } from "@/lib/demoManualMode";
 import { useCallback, useEffect, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -45,17 +46,17 @@ export function useUnreadInternalMessages(organizationId?: string | null, userId
   const { data: unreadCount = 0 } = useQuery({
     queryKey,
     queryFn: fetchUnreadCount,
-    enabled: Boolean(organizationId && userId),
+    enabled: !demoManualMode() && Boolean(organizationId && userId),
     // Fallback além do Realtime — cobre navegadores/abas onde o WebSocket
     // do Realtime cair silenciosamente.
-    refetchInterval: 45_000,
+    refetchInterval: demoManualMode() ? false : 45_000,
     staleTime: 15_000,
   });
 
   const notifiedIdsRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
-    if (!organizationId || !userId) return;
+    if (demoManualMode() || !organizationId || !userId) return;
 
     const channel = supabase
       .channel(`internal-messages-unread-${organizationId}-${userId}`)

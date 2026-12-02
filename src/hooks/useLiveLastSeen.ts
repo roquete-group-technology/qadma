@@ -1,3 +1,4 @@
+import { demoManualMode } from "@/lib/demoManualMode";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -28,7 +29,7 @@ export function useLiveLastSeen(
   }, [userId, fallback]);
 
   useEffect(() => {
-    if (!userId) return;
+    if (demoManualMode() || !userId) return;
 
     let cancelled = false;
     const fetchLastSeen = async () => {

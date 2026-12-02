@@ -1,3 +1,4 @@
+import { demoManualMode } from "@/lib/demoManualMode";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -40,7 +41,7 @@ export function PresenceProvider({
   const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
 
   useEffect(() => {
-    if (!organizationId || !currentUserId) {
+    if (demoManualMode() || !organizationId || !currentUserId) {
       setOnlineUserIds(new Set());
       return;
     }
